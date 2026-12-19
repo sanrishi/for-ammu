@@ -1,0 +1,558 @@
+/* ════════════════════════════════════════════════════════════
+   SCENE 06 · A LETTER FOR AMMU
+   ════════════════════════════════════════════════════════════ */
+
+.letter {
+  padding: clamp(5.5rem, 12vh, 9.5rem) 0 clamp(5rem, 11vh, 8.5rem);
+  overflow: hidden;
+  background: linear-gradient(180deg, #f1e8f7 0%, #f8edf2 36%, #fdf4e8 100%);
+}
+
+.letter__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.letter__glow {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.letter__glow--a {
+  width: 56vw;
+  height: 56vw;
+  max-width: 740px;
+  max-height: 740px;
+  left: -16vw;
+  top: -12vw;
+  background: radial-gradient(circle, rgba(255, 247, 230, 0.9) 0%, rgba(255, 247, 230, 0) 68%);
+}
+
+.letter__glow--b {
+  width: 56vw;
+  height: 56vw;
+  max-width: 760px;
+  max-height: 760px;
+  right: -16vw;
+  bottom: -18vw;
+  background: radial-gradient(circle, rgba(248, 220, 228, 0.8) 0%, rgba(248, 220, 228, 0) 68%);
+}
+
+.letter__print {
+  position: absolute;
+  top: clamp(36px, 6vh, 80px);
+  right: clamp(-76px, -2vw, -8px);
+  width: clamp(140px, 13vw, 190px);
+  height: auto;
+  border: 7px solid #fffdf9;
+  border-radius: 2px;
+  rotate: 6deg;
+  opacity: 0.9;
+  filter: saturate(0.92);
+  box-shadow: 0 30px 44px -28px rgba(80, 48, 64, 0.5), 0 6px 12px rgba(80, 48, 64, 0.1);
+}
+
+.letter__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+}
+
+/* ── left copy ───────────────────────────────────────────── */
+.letter__copy {
+  position: relative;
+  max-width: 31rem;
+}
+
+.letter__title {
+  margin-top: clamp(14px, 2.2vh, 20px);
+  font-size: clamp(2.45rem, 5vw, 4.3rem);
+  font-weight: 380;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--berry-ink);
+}
+
+.letter__title em {
+  font-style: italic;
+  font-weight: 420;
+  padding-right: 0.06em;
+  background: linear-gradient(100deg, #6a4058 0%, #bd8090 55%, #8d5a75 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.letter__intro {
+  max-width: 26rem;
+  margin-top: clamp(14px, 2.2vh, 20px);
+  font-size: clamp(0.98rem, 1.12vw, 1.06rem);
+  line-height: 1.78;
+  color: var(--ink-70);
+  text-wrap: pretty;
+}
+
+.letter__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  margin-top: clamp(24px, 3.6vh, 34px);
+}
+
+.letter__cta.is-waiting .btn__icon svg {
+  animation: ctaSpin 2.6s linear infinite;
+}
+
+@keyframes ctaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.letter__keepsake {
+  position: relative;
+  z-index: 2;
+  width: clamp(156px, 15vw, 190px);
+  margin: clamp(28px, 4.4vh, 42px) 0 0 8px;
+  padding: 8px 8px 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fffefb, #fbf5ec);
+  box-shadow: 0 28px 40px -26px rgba(80, 48, 64, 0.55), 0 6px 12px rgba(80, 48, 64, 0.12);
+  rotate: -4deg;
+}
+
+.letter__keepsake img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10.5;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+.letter__keepsake figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 0 9px;
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #7a4a63;
+}
+
+.letter__keepsake figcaption svg {
+  color: var(--rose-deep);
+}
+
+.letter__keepsake-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 66px;
+  height: 21px;
+  translate: -50% 0;
+  rotate: 2.5deg;
+  background: linear-gradient(180deg, rgba(255, 249, 242, 0.72), rgba(248, 228, 222, 0.62)),
+    url('/assets/textures/floral-pattern.jpg') 50% 30% / cover no-repeat;
+  box-shadow: 0 2px 4px rgba(80, 48, 64, 0.16);
+  clip-path: polygon(2% 12%, 6% 2%, 94% 0, 100% 10%, 98% 88%, 92% 100%, 8% 96%, 0 84%);
+}
+
+.letter__copy-sprig {
+  position: absolute;
+  right: -12px;
+  bottom: -112px;
+  width: 92px;
+  height: auto;
+  color: var(--sage-deep);
+  opacity: 0.42;
+  rotate: 24deg;
+  pointer-events: none;
+}
+
+/* ── the stage (envelope + stationery) ───────────────────── */
+.letter__stage {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.letter__stage-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+.letter__stage-halo {
+  width: 98%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 228, 0.96) 0%, rgba(250, 224, 229, 0.6) 38%, rgba(232, 221, 247, 0.26) 60%, rgba(232, 221, 247, 0) 72%);
+  filter: blur(6px);
+}
+
+.letter__stage-ring {
+  position: absolute;
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(185, 124, 139, 0.32);
+}
+
+.letter.is-writing .letter__stage-backdrop,
+.letter.is-done .letter__stage-backdrop {
+  opacity: 0.35;
+}
+
+/* envelope layer — always mounted so the flap animates smoothly */
+.letter__env-layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 100%;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.55s ease 0.12s, transform 0.65s var(--ease-out) 0.1s, visibility 0s linear 0s;
+}
+
+.letter__env-inner {
+  position: relative;
+  transition: transform 0.6s var(--ease-spring);
+}
+
+.letter__env-layer.is-closed .letter__env-inner {
+  transform: rotate(-2.4deg);
+}
+
+.letter__env-layer.is-closed:hover .letter__env-inner {
+  transform: rotate(-1.1deg) translateY(-7px);
+}
+
+.letter__env-layer.is-opening .letter__env-inner {
+  transform: rotate(-1.2deg) translateY(-4px);
+}
+
+.letter__env-layer.is-writing,
+.letter__env-layer.is-done {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -54%) scale(1.07);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.7s var(--ease-out), visibility 0s linear 0.7s;
+}
+
+.letter__env-hit {
+  appearance: none;
+  position: absolute;
+  inset: -6% -2%;
+  z-index: 8;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.letter__env-hit:focus-visible {
+  outline: 2px solid var(--berry);
+  outline-offset: 6px;
+  border-radius: 22px;
+}
+
+/* envelope hover lift */
+.letter__env-layer.is-closed:hover .envelope {
+  filter: drop-shadow(0 44px 36px rgba(99, 61, 85, 0.27)) drop-shadow(0 12px 16px rgba(99, 61, 85, 0.12));
+}
+
+/* ── stationery card ─────────────────────────────────────── */
+.letter__paper {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin: 0;
+  padding: clamp(26px, 5.4cqw, 46px) clamp(22px, 6.4cqw, 52px) clamp(84px, 11cqw, 102px);
+  overflow: hidden;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fdf7ec 60%, #fbf1e1 100%);
+  box-shadow: 0 50px 84px -40px rgba(99, 61, 85, 0.5), 0 16px 30px -18px rgba(99, 61, 85, 0.22),
+    0 0 0 1px rgba(99, 61, 85, 0.07);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(34px) rotate(-1.6deg) scale(0.93);
+  transform-origin: 50% 100%;
+  transition: opacity 0.3s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.letter__paper.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: visibility 0s linear 0s;
+  animation: letterUnfold 0.95s cubic-bezier(0.2, 0.9, 0.28, 1) 0.08s both;
+}
+
+/* the stationery lifts out of the envelope and settles with a tiny tilt */
+@keyframes letterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(38px) rotate(-1.8deg) scale(0.92);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.letter__paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/backgrounds/paper-cream.jpg') center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.letter__paper::after {
+  content: '';
+  position: absolute;
+  inset: clamp(8px, 1.5cqw, 12px);
+  z-index: 1;
+  border: 1px solid rgba(201, 164, 106, 0.34);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.letter__paper-frieze {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: clamp(58px, 12.5cqw, 84px);
+  background: url('/assets/textures/floral-frieze.jpg') center 74% / cover no-repeat;
+  opacity: 0.8;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 36%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 36%);
+}
+
+.letter__paper-sprig {
+  position: absolute;
+  top: clamp(16px, 3.4cqw, 26px);
+  right: clamp(14px, 3.4cqw, 26px);
+  z-index: 2;
+  width: clamp(38px, 8.6cqw, 56px);
+  height: auto;
+  color: var(--sage-deep);
+  opacity: 0.55;
+  rotate: 20deg;
+  pointer-events: none;
+}
+
+.letter__paper-content {
+  position: relative;
+  z-index: 2;
+}
+
+.letter__paper-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2cqw, 12px);
+  margin-bottom: clamp(12px, 3cqw, 22px);
+}
+
+.letter__paper-seal {
+  flex: none;
+  display: block;
+  width: clamp(40px, 9.6cqw, 56px);
+  rotate: -9deg;
+  filter: drop-shadow(0 6px 8px rgba(70, 35, 55, 0.32));
+}
+
+.letter__paper-seal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.letter__kicker {
+  max-width: 30ch;
+  font-family: var(--font-body);
+  font-size: clamp(0.55rem, 1.9cqw, 0.69rem);
+  font-weight: 600;
+  letter-spacing: clamp(0.08em, 0.32cqw, 0.18em);
+  line-height: 1.55;
+  text-transform: uppercase;
+  color: #9a6a5f;
+}
+
+.letter__greeting {
+  margin-bottom: clamp(10px, 2.4cqw, 18px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 430;
+  font-size: clamp(1.62rem, 4.6cqw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--berry-ink);
+}
+
+.letter__para {
+  margin-bottom: clamp(10px, 2.3cqw, 16px);
+  font-family: var(--font-body);
+  font-size: clamp(0.94rem, 3cqw, 1.06rem);
+  font-weight: 400;
+  line-height: 1.82;
+  letter-spacing: 0.004em;
+  color: #4b3a43;
+}
+
+.letter__closing {
+  margin-top: clamp(6px, 1.8cqw, 12px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 430;
+  font-size: clamp(1.24rem, 3.5cqw, 1.5rem);
+  line-height: 1.28;
+  letter-spacing: -0.008em;
+  color: #6b3d58;
+}
+
+.letter__signoff {
+  margin-top: clamp(4px, 1.1cqw, 8px);
+  padding-right: clamp(6px, 3cqw, 22px);
+  text-align: right;
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: clamp(1.72rem, 4.9cqw, 2.15rem);
+  line-height: 1.1;
+  color: #7a4a63;
+}
+
+.letter__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.02em;
+  margin-left: 2px;
+  border-radius: 2px;
+  vertical-align: -0.14em;
+  background: var(--berry);
+  animation: caretBlink 1.05s steps(1, end) infinite;
+}
+
+@keyframes caretBlink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  49%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.letter__rest {
+  visibility: hidden;
+}
+
+/* reduced motion: the finished letter + envelope simply cross-fade (no lift or tilt) */
+@media (prefers-reduced-motion: reduce) {
+  .letter__paper,
+  .letter__paper.is-active {
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .letter__paper {
+    transition: opacity 0.25s ease !important;
+  }
+
+  .letter__paper.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.28s ease !important;
+  }
+
+  .letter__env-layer.is-writing,
+  .letter__env-layer.is-done {
+    transform: translate(-50%, -50%) !important;
+    transition: opacity 0.22s ease, visibility 0s linear 0.22s !important;
+  }
+}
+
+/* ── responsive ──────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .letter__print {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .letter__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(30px, 5vw, 44px);
+  }
+
+  .letter__copy {
+    max-width: 36rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .letter__copy > .eyebrow {
+    justify-content: center;
+  }
+
+  .letter__intro {
+    margin-inline: auto;
+  }
+
+  .letter__actions {
+    justify-content: center;
+  }
+
+  .letter__keepsake,
+  .letter__copy-sprig {
+    display: none;
+  }
+
+  .letter__stage {
+    width: min(100%, 520px);
+  }
+}
+
+@media (max-width: 560px) {
+  .letter {
+    padding-top: 5.2rem;
+  }
+
+  .letter__title {
+    font-size: clamp(2.2rem, 10.2vw, 2.9rem);
+  }
+
+  .letter__stage {
+    width: 100%;
+  }
+}

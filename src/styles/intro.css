@@ -1,0 +1,433 @@
+/* ════════════════════════════════════════════════════════════
+   SCENE 01 · THE SECRET ENVELOPE
+   ════════════════════════════════════════════════════════════ */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fffbf4 0%, #fbeef0 42%, #f0e4f6 100%);
+  transition: opacity 1s ease, transform 1.15s var(--ease-out), visibility 0s linear 0s;
+}
+
+.intro.is-leaving {
+  opacity: 0;
+  transform: scale(1.045);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1s ease, transform 1.15s var(--ease-out), visibility 0s linear 1s;
+}
+
+.intro__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro__grain {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/backgrounds/paper-cream.jpg') center / cover no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+}
+
+.intro__glow {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.intro__glow--a {
+  width: 70vw;
+  height: 70vw;
+  max-width: 940px;
+  max-height: 940px;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 251, 240, 0.96) 0%, rgba(255, 246, 236, 0.5) 40%, rgba(255, 246, 236, 0) 70%);
+}
+
+.intro__glow--b {
+  width: 48vw;
+  height: 48vw;
+  left: -14vw;
+  top: -16vw;
+  background: radial-gradient(circle, rgba(217, 166, 176, 0.34), rgba(217, 166, 176, 0) 68%);
+}
+
+.intro__glow--c {
+  width: 52vw;
+  height: 52vw;
+  right: -16vw;
+  bottom: -22vw;
+  background: radial-gradient(circle, rgba(209, 190, 240, 0.46), rgba(209, 190, 240, 0) 68%);
+}
+
+/* editorial side pieces (desktop only) */
+.intro__photo {
+  position: absolute;
+  overflow: hidden;
+  background: #f6e7e2;
+  border: 9px solid rgba(255, 253, 249, 0.82);
+  box-shadow: 0 44px 64px -36px rgba(99, 61, 85, 0.48), 0 10px 22px -12px rgba(99, 61, 85, 0.18);
+}
+
+.intro__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intro__photo--left {
+  width: clamp(230px, 23vw, 350px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: clamp(-150px, -5vw, -44px);
+  top: 50%;
+  transform: translateY(-50%) rotate(-7deg);
+  animation: introFloat 9s ease-in-out infinite alternate;
+}
+
+.intro__photo--corner {
+  right: clamp(-40px, 2.5vw, 40px);
+  bottom: clamp(-30px, -2vh, 12px);
+  width: clamp(150px, 14vw, 215px);
+  aspect-ratio: 4 / 5;
+  border-radius: 46% 46% 16px 16px / 34% 34% 16px 16px;
+  transform: rotate(6deg);
+  animation: introFloat 11s ease-in-out -4s infinite alternate-reverse;
+}
+
+.intro__print {
+  position: absolute;
+  right: clamp(-64px, -3vw, -22px);
+  top: clamp(70px, 11vh, 120px);
+  width: clamp(168px, 15vw, 215px);
+  padding: 10px 10px 0;
+  background: #fffdf8;
+  box-shadow: 0 30px 46px -28px rgba(99, 61, 85, 0.42), 0 4px 10px rgba(99, 61, 85, 0.06);
+  transform: rotate(6.5deg);
+}
+
+.intro__print img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.intro__print figcaption {
+  padding: 8px 0 12px;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #7a4a63;
+  text-align: center;
+}
+
+@keyframes introFloat {
+  from {
+    margin-top: -8px;
+  }
+  to {
+    margin-top: 10px;
+  }
+}
+
+/* main gate content */
+.intro__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 880px;
+  padding: clamp(74px, 9vh, 96px) 24px 26px;
+  text-align: center;
+}
+
+.intro__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--berry);
+  opacity: 0.8;
+}
+
+.intro__eyebrow svg {
+  color: var(--rose-deep);
+}
+
+.intro__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.01em;
+  margin-top: clamp(14px, 2.2vh, 24px);
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: clamp(2.3rem, 5.1vw, 4.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  color: var(--berry-ink);
+}
+
+.intro__title em {
+  font-style: italic;
+  font-weight: 420;
+  padding-right: 0.08em;
+  background: linear-gradient(100deg, #6b4259 8%, #bd8090 52%, #8b5874 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro__sub {
+  margin-top: 0.95rem;
+  font-size: clamp(0.95rem, 1.1vw, 1.06rem);
+  letter-spacing: 0.012em;
+  color: var(--ink-55);
+}
+
+.intro__envelope-wrap {
+  position: relative;
+  width: min(396px, 76vw);
+  margin-top: clamp(20px, 4vh, 42px);
+}
+
+.intro__env-btn {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.55s var(--ease-spring);
+}
+
+/* warm glow that blooms behind the envelope as the card opens */
+.intro__env-btn::before {
+  content: '';
+  position: absolute;
+  inset: -24% -18%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 240, 204, 0.95),
+    rgba(255, 230, 212, 0.5) 46%,
+    rgba(255, 230, 212, 0) 72%
+  );
+  opacity: 0;
+  transform: scale(0.72);
+  transition: opacity 0.9s ease, transform 1.2s var(--ease-out);
+  pointer-events: none;
+}
+
+.intro.is-open .intro__env-btn::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.intro__env-btn:hover:not(:disabled) {
+  transform: translateY(-6px) rotate(-1.2deg);
+}
+
+.intro__env-btn:hover:not(:disabled) .envelope {
+  filter: drop-shadow(0 44px 36px rgba(99, 61, 85, 0.27)) drop-shadow(0 12px 16px rgba(99, 61, 85, 0.12));
+}
+
+.intro__env-btn:active:not(:disabled) {
+  transform: translateY(-2px) rotate(-0.6deg) scale(0.99);
+}
+
+.intro__env-btn:disabled {
+  cursor: default;
+}
+
+.intro__env-btn:focus-visible {
+  outline-offset: 12px;
+  border-radius: 16px;
+}
+
+/* sparkle burst released when the flap opens */
+.intro__burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro__spark {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: var(--sz);
+  height: var(--sz);
+  margin-left: calc(var(--sz) * -0.5);
+  margin-top: calc(var(--sz) * -0.5);
+  opacity: 0;
+  color: #d8ab66;
+}
+
+.intro__spark.is-star svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px rgba(233, 191, 122, 0.85));
+}
+
+.intro__spark.is-dot i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px 1px rgba(233, 191, 122, 0.75);
+}
+
+.envelope.is-open ~ .intro__burst .intro__spark {
+  animation: sparkFly 1.5s cubic-bezier(0.16, 0.84, 0.3, 1) var(--delay) both;
+}
+
+@keyframes sparkFly {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(0) scale(0.2);
+  }
+  14% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(var(--dist) * -1)) scale(1.08);
+  }
+}
+
+.intro__actions {
+  margin-top: clamp(20px, 3.4vh, 34px);
+}
+
+.intro__foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(14px, 2.4vh, 22px);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-35);
+}
+
+.intro__foot-line {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* reduced motion: no 3D flap or flying sparkles — the envelope cross-dissolves
+   open and the whole gate fades away softly instead of vanishing */
+@media (prefers-reduced-motion: reduce) {
+  .intro.is-leaving {
+    transform: none !important;
+    opacity: 0;
+    transition: opacity 0.35s ease, visibility 0s linear 0.35s !important;
+  }
+
+  .intro__env-btn::before,
+  .intro__burst {
+    display: none;
+  }
+
+  .intro .envelope__flap {
+    transform: none !important;
+    transition: opacity 0.3s ease !important;
+  }
+
+  .intro .envelope.is-open .envelope__flap {
+    transform: none !important;
+    opacity: 0;
+  }
+
+  .intro .envelope__letter {
+    opacity: 0;
+    transform: translateY(-44%) rotate(-1.2deg) !important;
+    transition: opacity 0.35s ease !important;
+  }
+
+  .intro .envelope.is-open .envelope__letter {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1100px) {
+  .intro__photo,
+  .intro__print {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro__content {
+    padding: 78px 18px 18px;
+  }
+
+  .intro__eyebrow {
+    letter-spacing: 0.24em;
+    font-size: 0.62rem;
+    gap: 0.55rem;
+  }
+
+  .intro__title {
+    font-size: clamp(2.1rem, 10.4vw, 2.9rem);
+  }
+
+  .intro__envelope-wrap {
+    width: min(320px, 78vw);
+    margin-top: 26px;
+  }
+
+  .intro__foot {
+    letter-spacing: 0.16em;
+    font-size: 0.58rem;
+    gap: 8px;
+  }
+
+  .intro__foot-line {
+    width: 16px;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 900px) {
+  .intro__content {
+    padding-top: 64px;
+  }
+
+  .intro__envelope-wrap {
+    width: 330px;
+    margin-top: 18px;
+  }
+
+  .intro__actions {
+    margin-top: 20px;
+  }
+
+  .intro__foot {
+    margin-top: 12px;
+  }
+}
