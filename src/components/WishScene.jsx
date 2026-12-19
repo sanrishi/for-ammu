@@ -5,25 +5,30 @@ import { CANDLES } from '../lib/candles.js'
 import { ArrowRight, Sparkle } from './Icons.jsx'
 import { celebrate, gentleRain, prefersReducedMotion, sparkleBurst } from '../lib/confetti.js'
 
-export default function WishScene({ onNext }) {
+export default function WishScene({ onNext, onAllBlown }) {
   const [blown, setBlown] = useState(() => CANDLES.map(() => false))
   const stageRef = useRef(null)
   const anyBlown = blown.some(Boolean)
   const remaining = blown.filter((b) => !b).length
   const allBlown = remaining === 0
 
-  const blowCandle = useCallback((id) => {
-    setBlown((prev) => {
-      if (prev[id]) return prev
-      const next = [...prev]
-      next[id] = true
-      return next
-    })
-  }, [])
+  // `onAllBlown` runs straight from the tap so the next song may start within the
+  // user gesture (mobile browsers require that for audio playback).
+  const blowCandle = useCallback(
+    (id) => {
+      if (blown[id]) return
+      const next = blown.map((isOut, i) => (i === id ? true : isOut))
+      if (next.every(Boolean)) onAllBlown?.()
+      setBlown(next)
+    },
+    [blown, onAllBlown],
+  )
 
   const blowAll = useCallback(() => {
+    if (allBlown) return
+    onAllBlown?.()
     setBlown(CANDLES.map(() => true))
-  }, [])
+  }, [allBlown, onAllBlown])
 
   // the moment all candles go out → confetti and a little rain of joy
   useEffect(() => {

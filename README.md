@@ -6,8 +6,9 @@ appreciation cards, a wax-sealed letter that types itself out, and a starry fina
 hidden message.
 
 Built with **React 19 + Vite 8**, hand-written CSS, and zero UI/animation libraries. Everything
-runs locally: fonts, images, SVG illustrations, confetti (canvas) and the ambient music
-(Web Audio) are bundled in the project. No network requests are made after the page loads.
+runs locally: fonts, images, SVG illustrations, confetti (canvas), the ambient Web Audio lullaby
+and the birthday song (MP3) are bundled in the project. No network requests are made after the
+page loads.
 
 ## Quick start
 
@@ -37,12 +38,13 @@ The site is published with GitHub Pages at **https://sanrishi.github.io/for-ammu
 ## What she will experience
 
 1. **The secret envelope** — a full-screen gate with a wax-sealed envelope. Opening it lifts the flap,
-   releases a burst of gold sparkles and dissolves into the hero. (The music toggle in the corner is
-   available even here; it is off until pressed.)
+   releases a burst of gold sparkles and dissolves into the hero. Music is already on from the
+   start (browsers begin the sound with the first tap); the corner toggle can mute it.
 2. **Happy Birthday, Ammu!** — an editorial hero with peonies, a rotating birthday stamp and a
    polaroid. “Let's celebrate” scrolls onward.
 3. **Make a wish** — tap each of the five candle flames (or “Blow out the rest”) to blow them out.
-   When the last flame goes out: confetti, a warm glow, the wish message, and a button to continue.
+   When the last flame goes out: confetti, a warm glow, the wish message, and a cross-fade from the
+   ambient lullaby to the birthday song. A button continues onward.
 4. **Our little memories** — a scrapbook of six taped polaroids. On desktop it is a staggered collage;
    on phones it becomes a swipeable, snap-scrolling carousel with dots. Tap any photo for a
    full-screen viewer (← → / swipe to browse, Esc to close, focus is trapped and returned).
@@ -54,8 +56,10 @@ The site is published with GitHub Pages at **https://sanrishi.github.io/for-ammu
    hidden message, launches a full confetti celebration and finally “Happy Birthday, Ammu!”.
    A **Replay the little world** button starts the whole journey again from the envelope.
 
-The fixed header holds a brand pill (back to top) and the **Music off / on** toggle — an optional,
-generative Web Audio lullaby (soft pad chords + music-box chimes) that only ever starts after a tap.
+The fixed header holds a brand pill (back to top) and the **Music on / off** toggle. Music is
+**on by default**: a soft generative Web Audio lullaby (pad chords + music-box chimes) plays from
+the start, then cross-fades to the birthday song (“Birthday” by AtlasAudio) as soon as all five
+candles are blown out. The toggle mutes or resumes whichever track is active.
 
 ## Make it yours
 
@@ -95,6 +99,21 @@ Design tokens (the blush / lavender / cream / sage / berry palette, type stacks,
 container width) are CSS custom properties at the top of `src/styles/base.css`. Fonts are declared in
 `src/fonts.css` and stored in `public/fonts/`.
 
+### 4. Music
+
+Audio is orchestrated by `src/lib/music.js` and starts **on by default**:
+
+- **Opening lullaby** — the generative Web Audio piece in `src/lib/ambient.js` (no audio file). The
+  header toggle (`Music on / off`) is on from the first frame; playback starts as soon as the
+  browser allows it (the first tap/key press — mobile browsers require a gesture).
+- **Birthday song** — `public/sound/atlasaudio-birthday-606219.mp3` (“Birthday” by AtlasAudio). When
+  the last candle goes out, `WishScene` calls `onAllBlown` → `App` calls `switchToSong()`: the
+  lullaby fades out and the MP3 fades in and loops. Replaying the little world swaps back to the
+  lullaby and rewinds the song.
+- The toggle mutes/resumes whichever track is active. To use a different MP3, replace the file (or
+  change `SONG_URL` in `src/lib/music.js`); volume and fade timings are constants at the top of
+  that file.
+
 ## Project structure
 
 ```
@@ -104,6 +123,7 @@ ammu_b/
 ├─ public/
 │  ├─ favicon.svg  .nojekyll
 │  ├─ fonts/                   self-hosted Fraunces, DM Sans, Caveat (woff2)
+│  ├─ sound/                   birthday song MP3 (plays after the candles are blown out)
 │  └─ assets/
 │     ├─ backgrounds/  flowers/  illustrations/  textures/
 │     └─ personal/             memory-01…06.jpg (gallery images)
@@ -114,7 +134,8 @@ ammu_b/
    ├─ hooks/useReveal.js       scroll-reveal observer (respects reduced motion)
    ├─ lib/
    │  ├─ confetti.js           dependency-free canvas confetti / sparkle / petal rain
-   │  ├─ ambient.js            generative Web Audio ambient music
+   │  ├─ ambient.js            generative Web Audio ambient lullaby
+   │  ├─ music.js              default-on music director + candle-complete song switch
    │  └─ candles.js            cake-candle geometry shared by the SVG cake and flame buttons
    ├─ components/
    │  ├─ Header.jsx            brand pill + music toggle
@@ -142,14 +163,17 @@ ammu_b/
 - Touch-friendly 44 px targets, a horizontal scroll-snap gallery with dot navigation on small
   screens, and layouts tuned from 320 px phones to wide desktops.
 - Below-the-fold images are lazy-loaded; only the hero peony is fetched eagerly.
-- Ambient music is silent until the visitor turns it on; stopping it fades out and suspends audio.
+- Music is on by default: the opening lullaby is attempted straight away and begins on the first tap
+  or key press if the browser blocks autoplay. Turning music off fades it out and suspends audio;
+  the candle-complete switch cross-fades the lullaby into the birthday song.
 
 ## Credits
 
 Photography, papers and illustrations are public-domain (CC0) or openly licensed works by Rawpixel,
 rawpixel.com on Flickr (CC BY 2.0), and photographers Juskteez Vu and Greg Rakozy via Unsplash /
-Picsum. Typefaces are Fraunces, DM Sans and Caveat under the SIL Open Font License 1.1.
-See [`ASSET_SOURCES.md`](ASSET_SOURCES.md) for the complete, linked list — it is also summarised in
-the “Credits & licences” panel at the bottom of the site.
+Picsum. Typefaces are Fraunces, DM Sans and Caveat under the SIL Open Font License 1.1. The
+birthday song is “Birthday” by AtlasAudio via Pixabay. See [`ASSET_SOURCES.md`](ASSET_SOURCES.md)
+for the complete, linked list — it is also summarised in the “Credits & licences” panel at the
+bottom of the site.
 
 Made with lots of love, just for Ammu. ♡

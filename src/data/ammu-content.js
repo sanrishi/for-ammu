@@ -298,7 +298,12 @@ export const credits = {
       { t: '.' },
     ],
     [
-      { t: 'Every image and font source link is listed in ' },
+      { t: 'Music: ' },
+      { t: '“Birthday” by AtlasAudio', href: 'https://pixabay.com/music/orchestral-birthday-606219/' },
+      { t: ' via Pixabay; the opening ambient lullaby is original and generated in the browser.' },
+    ],
+    [
+      { t: 'Every image, font and music source link is listed in ' },
       { t: 'ASSET_SOURCES.md', href: 'https://github.com/sanrishi/for-ammu/blob/main/ASSET_SOURCES.md' },
       { t: '.' },
     ],

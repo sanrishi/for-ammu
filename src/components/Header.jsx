@@ -1,5 +1,3 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { createAmbient } from '../lib/ambient.js'
 import { Heart } from './Icons.jsx'
 
 function NoteIcon() {
@@ -22,34 +20,7 @@ function NoteIcon() {
   )
 }
 
-export default function Header({ visible }) {
-  const [playing, setPlaying] = useState(false)
-  const ambientRef = useRef(null)
-
-  useEffect(
-    () => () => {
-      ambientRef.current?.dispose()
-      ambientRef.current = null
-    },
-    [],
-  )
-
-  const toggleMusic = useCallback(async () => {
-    try {
-      if (!ambientRef.current) ambientRef.current = createAmbient()
-      const ambient = ambientRef.current
-      if (playing) {
-        ambient.stop()
-        setPlaying(false)
-      } else {
-        await ambient.start()
-        setPlaying(true)
-      }
-    } catch {
-      setPlaying(false)
-    }
-  }, [playing])
-
+export default function Header({ visible, playing = false, onToggleMusic }) {
   return (
     <header className={`site-header ${visible ? 'is-visible' : ''}`.trim()}>
       <a
@@ -69,9 +40,9 @@ export default function Header({ visible }) {
       <button
         type="button"
         className={`music-toggle ${playing ? 'is-playing' : ''}`.trim()}
-        onClick={toggleMusic}
+        onClick={onToggleMusic}
         aria-pressed={playing}
-        aria-label={playing ? 'Turn ambient music off' : 'Turn ambient music on'}
+        aria-label={playing ? 'Turn music off' : 'Turn music on'}
       >
         <span className="music-toggle__icon" aria-hidden="true">
           {playing ? (

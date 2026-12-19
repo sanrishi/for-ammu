@@ -1,7 +1,8 @@
 /**
  * A tiny generative ambient lullaby, built entirely with the Web Audio API.
  * No audio files, no licensing worries — just soft pads and occasional
- * music-box chimes. It only ever starts after the visitor presses play.
+ * music-box chimes. It opens with the site and plays until the birthday song
+ * takes over (or the visitor mutes the music).
  */
 
 const CHORDS = [
@@ -15,47 +16,74 @@ const CHIME_NOTES = [72, 74, 77, 79, 81, 84, 86, 89] // F major pentatonic
 
 const CHORD_LENGTH = 6.4 // seconds
 
+// Building the reverb graph takes a few dozen milliseconds; let the tap's first
+// animation frames paint before the lullaby fades in.
+const GRAPH_DELAY_MS = 900
+
 const midiToHz = (m) => 440 * 2 ** ((m - 69) / 12)
 
-function makeReverbImpulse(ctx, seconds = 3.6, decay = 2.4) {
+function makeReverbImpulse(ctx, seconds = 2.8) {
   const rate = ctx.sampleRate
-  const length = Math.floor(rate * seconds)
+  const length = Math.max(1, Math.floor(rate * seconds))
   const impulse = ctx.createBuffer(2, length, rate)
+  // Smooth exponential tail, energy-normalised by hand so the convolver can skip
+  // its own (heavier) normalisation pass. Both loops are a handful of milliseconds.
+  const fall = Math.exp(-5.2 / length)
+  let energy = 0
   for (let channel = 0; channel < 2; channel += 1) {
     const data = impulse.getChannelData(channel)
+    let amp = 1
     for (let i = 0; i < length; i += 1) {
-      data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** decay
+      const sample = (Math.random() * 2 - 1) * amp
+      data[i] = sample
+      energy += sample * sample
+      amp *= fall
     }
+  }
+  const scale = 1 / Math.sqrt(energy || 1)
+  for (let channel = 0; channel < 2; channel += 1) {
+    const data = impulse.getChannelData(channel)
+    for (let i = 0; i < length; i += 1) data[i] *= scale
   }
   return impulse
 }
 
 export function createAmbient() {
   let ctx = null
+  let graphReady = false
   let master = null
   let wet = null
   let dry = null
   let padInput = null
   let running = false
+  let wantRunning = false
+  let startToken = 0
   let chordTimer = null
   let chordIndex = 0
+  let buildTimer = null
   let suspendTimer = null
   const liveTimeouts = new Set()
 
-  function build() {
+  function ensureContext() {
+    if (ctx) return true
     const AC = window.AudioContext || window.webkitAudioContext
     if (!AC) return false
+    // Created inside the user gesture (or when autoplay is already allowed).
     ctx = new AC()
+    return true
+  }
 
+  function buildGraph() {
     master = ctx.createGain()
     master.gain.value = 0.0001
     master.connect(ctx.destination)
 
     const convolver = ctx.createConvolver()
+    convolver.normalize = false
     convolver.buffer = makeReverbImpulse(ctx)
 
     wet = ctx.createGain()
-    wet.gain.value = 0.62
+    wet.gain.value = 0.5
     wet.connect(convolver)
     convolver.connect(master)
 
@@ -74,7 +102,7 @@ export function createAmbient() {
     padFilter.connect(dry)
     padFilter.connect(wet)
 
-    return true
+    graphReady = true
   }
 
   function playPadChord(notes, startAt, duration) {
@@ -180,19 +208,9 @@ export function createAmbient() {
     liveTimeouts.add(id)
   }
 
-  async function start() {
-    if (running) return
-    if (!ctx && !build()) return
-    if (suspendTimer) {
-      clearTimeout(suspendTimer)
-      suspendTimer = null
-    }
-    try {
-      await ctx.resume()
-    } catch {
-      /* ignore */
-    }
-    running = true
+  function launch(token) {
+    if (token !== startToken || !wantRunning || !running || !ctx) return
+    if (!graphReady) buildGraph()
     const now = ctx.currentTime
     master.gain.cancelScheduledValues(now)
     master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), now)
@@ -208,13 +226,58 @@ export function createAmbient() {
     liveTimeouts.add(firstChime)
   }
 
+  async function start() {
+    if (running) return true
+    if (!ctx && !ensureContext()) return false
+    wantRunning = true
+    const token = (startToken += 1)
+    if (suspendTimer) {
+      clearTimeout(suspendTimer)
+      suspendTimer = null
+    }
+    if (buildTimer) {
+      clearTimeout(buildTimer)
+      buildTimer = null
+    }
+    try {
+      await ctx.resume()
+    } catch {
+      if (token === startToken) wantRunning = false
+      return false
+    }
+    // stop() (or another start()) happened while we were waiting for the browser
+    if (token !== startToken || !wantRunning || !ctx) return false
+    running = true
+    if (graphReady) {
+      launch(token)
+    } else {
+      buildTimer = setTimeout(() => {
+        buildTimer = null
+        launch(token)
+      }, GRAPH_DELAY_MS)
+    }
+    return true
+  }
+
   function stop() {
+    wantRunning = false
+    startToken += 1
+    if (buildTimer) {
+      clearTimeout(buildTimer)
+      buildTimer = null
+    }
     if (!ctx || !running) return
     running = false
     if (chordTimer) clearInterval(chordTimer)
     chordTimer = null
     liveTimeouts.forEach((id) => clearTimeout(id))
     liveTimeouts.clear()
+
+    if (!master) {
+      // graph had not been built yet — just park the context again
+      if (ctx.state === 'running') ctx.suspend().catch(() => {})
+      return
+    }
 
     const now = ctx.currentTime
     master.gain.cancelScheduledValues(now)
@@ -229,13 +292,26 @@ export function createAmbient() {
   }
 
   function dispose() {
+    wantRunning = false
+    startToken += 1
+    if (buildTimer) {
+      clearTimeout(buildTimer)
+      buildTimer = null
+    }
     if (chordTimer) clearInterval(chordTimer)
+    chordTimer = null
     liveTimeouts.forEach((id) => clearTimeout(id))
     liveTimeouts.clear()
     if (suspendTimer) clearTimeout(suspendTimer)
+    suspendTimer = null
     running = false
+    graphReady = false
     if (ctx) ctx.close().catch(() => {})
     ctx = null
+    master = null
+    wet = null
+    dry = null
+    padInput = null
   }
 
   return { start, stop, dispose, get running() { return running } }
