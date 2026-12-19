@@ -84,15 +84,15 @@ placeholder artworks (960 × 1200 px) generated inside this project so the galle
 and beautiful before personal photos are added. Each one is an original composition rendered in
 headless Chrome from HTML/CSS and uses only:
 
-- original CSS gradients, frames and handwritten labels (“Your photo here — replace memory-0X.jpg”);
+- original CSS gradients, frames and a handwritten “with love” sign-off;
 - the fonts listed above;
 - crops of this project’s own licensed assets: `botanical-rose-pink.jpg` and
   `botanical-roses-white.jpg` (CC BY 2.0, credited above), `botanical-rose-red.jpg`,
   `rose-line-art.jpg`, `rose-engraving.jpg`, `peony-bouquet.jpg`, `peonies-closeup.jpg` and
   `paper-cream.jpg` (CC0).
 
-You are meant to replace all six with your own photos — see
-[`public/assets/personal/README.md`](public/assets/personal/README.md).
+You can replace all six with your own photos whenever you like — see
+[`PHOTO_GUIDE.md`](PHOTO_GUIDE.md).
 
 ## 6. Original, code-generated visuals & audio
 

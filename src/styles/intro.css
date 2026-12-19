@@ -206,6 +206,7 @@
 .intro__env-btn {
   container-type: inline-size;
   position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   padding: 0;
@@ -214,6 +215,179 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.55s var(--ease-spring);
+}
+
+/* warm sunburst rays that bloom open behind the envelope */
+.intro__rays {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 0;
+  width: 200%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 219, 150, 0.85) 0deg 2.4deg,
+    rgba(255, 219, 150, 0) 2.4deg 12deg
+  );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 30%, transparent 64%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 30%, transparent 64%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+  transition: opacity 0.9s ease, transform 1.5s var(--ease-out);
+}
+
+.intro.is-open .intro__rays {
+  opacity: 0.62;
+  transform: translate(-50%, -50%) scale(1) rotate(6deg);
+}
+
+/* diagonal light sweep across the envelope */
+.intro__shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 2.2cqw;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.intro__shine::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 243, 210, 0.55) 34%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 243, 210, 0.55) 66%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-150%) skewX(-18deg);
+}
+
+.intro.is-open .intro__shine {
+  opacity: 1;
+}
+
+.intro.is-open .intro__shine::before {
+  animation: introSheen 1.15s cubic-bezier(0.35, 0.1, 0.25, 1) 0.24s both;
+}
+
+@keyframes introSheen {
+  0% {
+    transform: translateX(-150%) skewX(-18deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(440%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* twinkling stars that pop around the envelope and rising letter */
+.intro__twinkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.intro__twinkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: var(--sz);
+  height: var(--sz);
+  margin: calc(var(--sz) * -0.5) 0 0 calc(var(--sz) * -0.5);
+  color: var(--tw);
+  opacity: 0;
+  transform: scale(0.1) rotate(var(--rot));
+}
+
+.intro__twinkle::before {
+  content: '';
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 70%);
+}
+
+.intro__twinkle.is-dot::before {
+  inset: -130%;
+}
+
+.intro__twinkle.is-star::before {
+  inset: -40%;
+}
+
+.intro__twinkle svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.intro__twinkle.is-dot i {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.intro__twinkle--gold {
+  --tw: #cc913a;
+  --glow: rgba(255, 214, 130, 0.85);
+}
+
+.intro__twinkle--peach {
+  --tw: #e09c5e;
+  --glow: rgba(255, 222, 172, 0.8);
+}
+
+.intro__twinkle--rose {
+  --tw: #d47e97;
+  --glow: rgba(255, 186, 203, 0.8);
+}
+
+.intro.is-open .intro__twinkle {
+  animation: introTwinkle 1.05s cubic-bezier(0.22, 0.8, 0.3, 1) var(--delay) both;
+}
+
+@keyframes introTwinkle {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.1) rotate(var(--rot));
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.18) rotate(calc(var(--rot) + 14deg));
+  }
+  52% {
+    opacity: 1;
+    transform: translateY(-5px) scale(0.9) rotate(calc(var(--rot) + 24deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.5) rotate(calc(var(--rot) + 55deg));
+  }
 }
 
 /* warm glow that blooms behind the envelope as the card opens */
@@ -265,6 +439,7 @@
 .intro__burst {
   position: absolute;
   inset: 0;
+  z-index: 3;
   pointer-events: none;
 }
 
@@ -350,8 +525,11 @@
   }
 
   .intro__env-btn::before,
-  .intro__burst {
-    display: none;
+  .intro__burst,
+  .intro__rays,
+  .intro__shine,
+  .intro__twinkles {
+    display: none !important;
   }
 
   .intro .envelope__flap {

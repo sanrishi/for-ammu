@@ -75,17 +75,19 @@ Everything editable lives in **`src/data/ammu-content.js`**:
 | `finale` | Finale heading/message, star hint, hidden message, celebration words, replay label |
 | `credits` | The “Credits & licences” panel in the finale footer |
 
-The placeholders are written to be loving and universal — replace them with your own memories,
-inside jokes and nicknames so it sounds like you.
+The starter wording is loving and universal — personalise it with your own memories, inside jokes
+and nicknames so it sounds like you.
 
 ### 2. Photos
 
 - **Gallery photos:** drop your own portrait (4:5) JPGs into `public/assets/personal/`, overwriting
   `memory-01.jpg` … `memory-06.jpg`. Full instructions are in
-  [`public/assets/personal/README.md`](public/assets/personal/README.md).
+  [`PHOTO_GUIDE.md`](PHOTO_GUIDE.md).
 - **Other photos** (hero, intro, letter keepsake, wish scene) are plain paths in
   `ammu-content.js` / the scene components; put replacements in `public/assets/…` and update the path.
-  The six placeholders are the only images meant to be swapped.
+  The six gallery files are the only images meant to be swapped.
+
+After editing photos or wording, publish the update with `npm run deploy`.
 
 ### 3. Colours & fonts
 
@@ -100,11 +102,11 @@ ammu_b/
 ├─ index.html                  page shell, meta tags, favicon, font preloads
 ├─ ASSET_SOURCES.md            every image/font source, creator and licence
 ├─ public/
-│  ├─ favicon.svg
+│  ├─ favicon.svg  .nojekyll
 │  ├─ fonts/                   self-hosted Fraunces, DM Sans, Caveat (woff2)
 │  └─ assets/
 │     ├─ backgrounds/  flowers/  illustrations/  textures/
-│     └─ personal/             memory-01…06.jpg + README (your photos)
+│     └─ personal/             memory-01…06.jpg (gallery images)
 └─ src/
    ├─ main.jsx  App.jsx        entry + chapter/state orchestration (intro gate, replay)
    ├─ index.css  fonts.css     global imports

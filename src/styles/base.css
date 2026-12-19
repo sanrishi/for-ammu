@@ -639,6 +639,48 @@ a {
   pointer-events: none;
 }
 
+/* a soft gleam that sweeps across the letter as it rises out of the envelope */
+.envelope__letter::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 32%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 241, 207, 0.55) 36%,
+    rgba(255, 255, 255, 0.95) 52%,
+    rgba(255, 241, 207, 0.5) 68%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  transform: translateX(-160%) skewX(-16deg);
+}
+
+.envelope.is-open .envelope__letter::after {
+  animation: letterSheen 1.2s cubic-bezier(0.3, 0.1, 0.25, 1) 0.62s both;
+}
+
+@keyframes letterSheen {
+  0% {
+    transform: translateX(-160%) skewX(-16deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(460%) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
 .envelope__letter-head {
   display: flex;
   align-items: center;
@@ -801,6 +843,11 @@ a {
 
   .petal {
     display: none;
+  }
+
+  .envelope__letter::after {
+    display: none !important;
+    animation: none !important;
   }
 
   .star-field__dot {

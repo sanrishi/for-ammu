@@ -188,19 +188,21 @@ export function burst(x, y, opts = {}) {
   }
 }
 
-/** Soft sparkle dust — used for the envelope opening. */
-export function sparkleBurst(x, y) {
+/** Soft golden sparkle dust — used for the envelope openings. */
+export function sparkleBurst(x, y, opts = {}) {
   if (prefersReducedMotion()) return
   burst(x, y, {
-    count: 26,
+    count: 34,
     spread: 360,
-    power: 7.5,
+    power: 8.2,
     colors: GOLD_PALETTE,
-    shapes: ['star', 'circle', 'star'],
-    gravity: 0.05,
+    shapes: ['star', 'circle', 'star', 'star'],
+    gravity: 0.045,
     drag: 0.955,
-    ttl: [55, 95],
-    size: [4, 9],
+    ttl: [60, 105],
+    size: [4, 10],
+    alpha: 1,
+    ...opts,
   })
 }
 

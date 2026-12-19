@@ -88,8 +88,8 @@ export const memoriesSection = {
 
 /**
  * Gallery entries — the heart of the scrapbook.
- *  src      : path inside /public  (swap in your own photo)
- *  alt      : describe the photo for screen readers
+ *  src      : image in /public, resolved through asset() for the deploy sub-path
+ *  alt      : describe the image for screen readers
  *  title    : handwritten caption shown on the polaroid
  *  note     : longer line shown in the fullscreen viewer
  *  tag      : tiny label under the caption (date, place, or anything)
@@ -98,54 +98,54 @@ export const memories = [
   {
     id: 'memory-01',
     src: asset('/assets/personal/memory-01.jpg'),
-    alt: 'Placeholder artwork with a rose botanical print — replace with your own photo',
-    title: 'a little memory',
-    note: 'Replace memory-01.jpg with a favourite photo and write your own little note here.',
+    alt: 'Scrapbook card with a vintage pink rose illustration on a blush background',
+    title: 'a little moment',
+    note: 'Some moments are tiny, yet they stay with you like sunshine. This is one of those.',
     tag: 'memory no. 01',
     tape: 'floral',
   },
   {
     id: 'memory-02',
     src: asset('/assets/personal/memory-02.jpg'),
-    alt: 'Placeholder artwork with soft pink peonies — replace with your own photo',
-    title: 'a happy moment',
-    note: 'Replace memory-02.jpg with a favourite photo and write your own little note here.',
+    alt: 'Scrapbook card with soft pink peonies in an arched frame on warm cream',
+    title: 'a happy memory',
+    note: 'A happy little memory I keep coming back to, the kind that makes me smile without even trying.',
     tag: 'memory no. 02',
     tape: 'blush',
   },
   {
     id: 'memory-03',
     src: asset('/assets/personal/memory-03.jpg'),
-    alt: 'Placeholder artwork with a line-drawn rose — replace with your own photo',
+    alt: 'Scrapbook card with a line-drawn rose on a lavender background',
     title: 'worth keeping',
-    note: 'Replace memory-03.jpg with a favourite photo and write your own little note here.',
+    note: 'Worth keeping, every single one. Here’s to a hundred more little moments together.',
     tag: 'memory no. 03',
     tape: 'floral',
   },
   {
     id: 'memory-04',
     src: asset('/assets/personal/memory-04.jpg'),
-    alt: 'Placeholder artwork with white roses and a butterfly — replace with your own photo',
-    title: 'a sweet little day',
-    note: 'Replace memory-04.jpg with a favourite photo and write your own little note here.',
+    alt: 'Scrapbook card with white roses and a butterfly on soft sage green',
+    title: 'a sweet day',
+    note: 'A sweet little day, the kind I would happily live all over again if I could.',
     tag: 'memory no. 04',
     tape: 'blush',
   },
   {
     id: 'memory-05',
     src: asset('/assets/personal/memory-05.jpg'),
-    alt: 'Placeholder artwork with a pink peony bouquet — replace with your own photo',
+    alt: 'Scrapbook card with a pink peony bouquet in a round frame on soft peach',
     title: 'golden & lovely',
-    note: 'Replace memory-05.jpg with a favourite photo and write your own little note here.',
+    note: 'Golden light, soft laughter, and you — my favourite combination in the whole wide world.',
     tag: 'memory no. 05',
     tape: 'floral',
   },
   {
     id: 'memory-06',
     src: asset('/assets/personal/memory-06.jpg'),
-    alt: 'Placeholder artwork with a rose print on a plum background — replace with your own photo',
+    alt: 'Scrapbook card with a pink rose illustration on a deep berry background',
     title: 'one to treasure',
-    note: 'Replace memory-06.jpg with a favourite photo and write your own little note here.',
+    note: 'One to treasure, tucked away safe in my heart. Always.',
     tag: 'memory no. 06',
     tape: 'blush',
   },
@@ -243,7 +243,7 @@ export const letter = {
   paragraphs: [
     'Today is all about celebrating you and the happiness you bring into the world.',
     'I hope your day is filled with beautiful moments, little surprises, endless smiles, and everything that makes you happy.',
-    'You deserve so many wonderful things, and I hope the year ahead gives you countless reasons to smile.',
+    'You already have me and my heart, but you deserve many more wonderful things in your life, and I hope the year ahead gives you countless reasons to smile.',
   ],
   closing: 'Happy Birthday, Ammu!',
   signOff: 'With lots of love ♡',
@@ -298,9 +298,9 @@ export const credits = {
       { t: '.' },
     ],
     [
-      { t: 'The gallery photos are placeholders — swap in your own in ' },
-      { t: 'public/assets/personal/' },
-      { t: '. Every source link is listed in ASSET_SOURCES.md.' },
+      { t: 'Every image and font source link is listed in ' },
+      { t: 'ASSET_SOURCES.md', href: 'https://github.com/sanrishi/for-ammu/blob/main/ASSET_SOURCES.md' },
+      { t: '.' },
     ],
   ],
 }

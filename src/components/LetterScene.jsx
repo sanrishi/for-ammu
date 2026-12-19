@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { intro, letter } from '../data/ammu-content.js'
 import Envelope from './Envelope.jsx'
 import { Heart, ReplayIcon, Sparkle, Sprig, WaxSeal } from './Icons.jsx'
-import { prefersReducedMotion } from '../lib/confetti.js'
+import { prefersReducedMotion, sparkleBurst } from '../lib/confetti.js'
 import { asset } from '../lib/asset.js'
 
 const OPENING_MS = 1150
@@ -25,6 +25,7 @@ export default function LetterScene() {
   const [typed, setTyped] = useState(0)
   const openTimer = useRef(null)
   const ctaRef = useRef(null)
+  const envRef = useRef(null)
 
   const layout = useMemo(() => {
     const segments = [
@@ -91,6 +92,12 @@ export default function LetterScene() {
     clearTimeout(openTimer.current)
     setPhase('opening')
     openTimer.current = setTimeout(() => {
+      // the flap has opened and the letter is rising — let a little gold dust follow
+      const el = envRef.current
+      if (el) {
+        const rect = el.getBoundingClientRect()
+        sparkleBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.34, { count: 30, power: 7.4 })
+      }
       setTyped(0)
       setPhase('writing')
     }, OPENING_MS)
@@ -212,7 +219,7 @@ export default function LetterScene() {
 
           {/* the sealed envelope (shared component) */}
           <div className={`letter__env-layer is-${phase}`}>
-            <div className="letter__env-inner">
+            <div className="letter__env-inner" ref={envRef}>
               <Envelope
                 open={phase !== 'closed'}
                 sealLetter={intro.sealLetter}
